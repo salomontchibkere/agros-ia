@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Maïs sain de référence">
+  <defs>
+    
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="58%" stop-color="#ecfdf5"/>
+      <stop offset="58%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+    <linearGradient id="leafHealthy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="url(#bg)"/>
+  
+        <circle cx="560" cy="64" r="30" fill="#fde047" opacity="0.85"/>
+        <!-- Tige robuste -->
+        <rect x="304" y="135" width="32" height="240" rx="8" fill="url(#leafDark)"/>
+        <line x1="304" y1="210" x2="336" y2="210" stroke="#86efac" stroke-width="2.5"/>
+        <line x1="304" y1="280" x2="336" y2="280" stroke="#86efac" stroke-width="2.5"/>
+        <!-- Cornet sain au sommet -->
+        <path d="M320 65 C306 105 305 140 314 165 L326 165 C335 140 334 105 320 65 Z" fill="#4ade80" stroke="#166534" stroke-width="2"/>
+        <!-- Grandes feuilles vertes sans tache ni trou -->
+        <path d="M312 160 C230 120 135 145 78 210 C155 190 235 182 312 200 Z" fill="url(#leafHealthy)" stroke="#14532d" stroke-width="2"/>
+        <path d="M312 178 C220 155 150 172 95 202" fill="none" stroke="#bbf7d0" stroke-width="3"/>
+        <path d="M328 155 C415 112 505 135 568 198 C490 182 412 178 328 196 Z" fill="url(#leafHealthy)" stroke="#14532d" stroke-width="2"/>
+        <path d="M328 174 C418 150 490 165 552 192" fill="none" stroke="#bbf7d0" stroke-width="3"/>
+        <path d="M310 235 C225 220 140 250 92 312 C170 288 242 275 310 278 Z" fill="url(#leafDark)" stroke="#14532d" stroke-width="2"/>
+        <path d="M330 230 C420 218 505 248 555 308 C475 286 402 274 330 276 Z" fill="url(#leafDark)" stroke="#14532d" stroke-width="2"/>
+        <!-- Repère pédagogique -->
+        <circle cx="465" cy="154" r="10" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+        <text x="465" y="159" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓</text>
+        <rect x="405" y="92" width="208" height="38" rx="8" fill="rgba(255,255,255,0.92)" stroke="#15803d" stroke-width="1.5"/>
+        <text x="415" y="110" font-family="system-ui" font-size="12" font-weight="700" fill="#14532d">Feuillage vert uniforme</text>
+        <text x="415" y="124" font-family="system-ui" font-size="11" fill="#334155">Cornet propre, zéro perforation</text>
+        
+  <g filter="url(#shadow)">
+    <rect x="18" y="16" width="160" height="32" rx="16" fill="#15803d"/>
+    <text x="32" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#ffffff">SAIN ✓ — MAÏS</text>
+  </g>
+  <rect x="0" y="376" width="640" height="44" fill="rgba(15,23,42,0.78)"/>
+  <text x="20" y="403" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f8fafc">Maïs sain : feuilles dressées vert franc, nervure nette, absence de trous ou de sciure dans le cornet.</text>
+</svg>

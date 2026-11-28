@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Arachide saine de référence">
+  <defs>
+    
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="58%" stop-color="#ecfdf5"/>
+      <stop offset="58%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+    <linearGradient id="leafHealthy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="url(#bg)"/>
+  
+        <!-- Sol sableux sain -->
+        <ellipse cx="320" cy="322" rx="220" ry="38" fill="#b45309" opacity="0.45"/>
+        <!-- Tiges centrales -->
+        <path d="M320 322 Q290 250 220 215" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+        <path d="M320 322 Q355 245 430 210" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+        <path d="M320 322 L320 175" fill="none" stroke="#166534" stroke-width="8" stroke-linecap="round"/>
+        <!-- Groupes de 4 folioles arrondies vert brillant (feuille typique d'arachide) -->
+        <g fill="url(#leafHealthy)" stroke="#14532d" stroke-width="2">
+          <ellipse cx="290" cy="145" rx="34" ry="22" transform="rotate(-25 290 145)"/>
+          <ellipse cx="350" cy="145" rx="34" ry="22" transform="rotate(25 350 145)"/>
+          <ellipse cx="292" cy="190" rx="34" ry="22" transform="rotate(-15 292 190)"/>
+          <ellipse cx="348" cy="190" rx="34" ry="22" transform="rotate(15 348 190)"/>
+
+          <ellipse cx="188" cy="195" rx="32" ry="20" transform="rotate(-35 188 195)"/>
+          <ellipse cx="235" cy="180" rx="32" ry="20" transform="rotate(-5 235 180)"/>
+          <ellipse cx="195" cy="240" rx="32" ry="20" transform="rotate(-20 195 240)"/>
+          <ellipse cx="242" cy="230" rx="32" ry="20" transform="rotate(10 242 230)"/>
+
+          <ellipse cx="408" cy="182" rx="32" ry="20" transform="rotate(5 408 182)"/>
+          <ellipse cx="456" cy="196" rx="32" ry="20" transform="rotate(35 456 196)"/>
+          <ellipse cx="400" cy="232" rx="32" ry="20" transform="rotate(-10 400 232)"/>
+          <ellipse cx="448" cy="242" rx="32" ry="20" transform="rotate(20 448 242)"/>
+        </g>
+        <!-- Petites fleurs jaunes d'arachide à la base -->
+        <circle cx="305" cy="285" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+        <circle cx="336" cy="292" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+        <rect x="408" y="64" width="208" height="40" rx="8" fill="rgba(255,255,255,0.92)" stroke="#15803d" stroke-width="1.5"/>
+        <text x="418" y="83" font-family="system-ui" font-size="12" font-weight="800" fill="#14532d">Folioles propres &amp; lisses</text>
+        <text x="418" y="98" font-family="system-ui" font-size="11" fill="#334155">Port vigoureux, zéro tache brune</text>
+        
+  <g filter="url(#shadow)">
+    <rect x="18" y="16" width="181" height="32" rx="16" fill="#15803d"/>
+    <text x="32" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#ffffff">SAIN ✓ — ARACHIDE</text>
+  </g>
+  <rect x="0" y="376" width="640" height="44" fill="rgba(15,23,42,0.78)"/>
+  <text x="20" y="403" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f8fafc">Arachide saine : folioles vert soutenu sans taches ni enroulement, floraison régulière au ras du sol.</text>
+</svg>

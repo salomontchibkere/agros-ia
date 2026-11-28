@@ -1,0 +1,11 @@
+[project]
+name = "agrosmart-ai-backend"
+version = "0.1.0"
+description = "AGROSMART AI MVP v1 — Backend Monolithe Modulaire (Tchad d'abord)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+

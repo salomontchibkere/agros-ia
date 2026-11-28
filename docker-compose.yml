@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agrosmart}
+      POSTGRES_USER: ${POSTGRES_USER:-agrosmart}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agrosmart} -d ${POSTGRES_DB:-agrosmart}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-agrosmart}:${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}@postgres:5432/${POSTGRES_DB:-agrosmart}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-CHANGE_ME_DEV_SECRET_AT_LEAST_32_CHARS_LONG}
+      MEDIA_LOCAL_DIR: /app/local_media_storage
+      AI_PREANALYSIS_ENABLED: "false"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+    volumes:
+      - media_private_data:/app/local_media_storage
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  pg_data:
+  media_private_data:
+

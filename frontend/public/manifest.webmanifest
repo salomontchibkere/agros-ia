@@ -1,0 +1,11 @@
+{
+  "name": "AGROSMART AI — Tchad",
+  "short_name": "AGROSMART",
+  "description": "Carnet de parcelle hors ligne, observations guidées et météo sourcée pour le Tchad.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#166534",
+  "lang": "fr"
+}
+

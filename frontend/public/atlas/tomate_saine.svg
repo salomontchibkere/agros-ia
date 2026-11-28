@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Tomate saine de référence">
+  <defs>
+    
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="58%" stop-color="#ecfdf5"/>
+      <stop offset="58%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+    <linearGradient id="leafHealthy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="url(#bg)"/>
+  
+        <!-- Tige centrale vigoureuse -->
+        <path d="M320 365 L320 90" stroke="#15803d" stroke-width="10" stroke-linecap="round"/>
+        <!-- Rameaux & feuilles découpées vert franc -->
+        <g fill="url(#leafHealthy)" stroke="#14532d" stroke-width="2">
+          <path d="M316 150 L180 125 L210 152 L175 170 L235 182 L316 168 Z"/>
+          <path d="M324 148 L460 122 L430 150 L468 168 L406 180 L324 166 Z"/>
+          <path d="M316 235 L165 215 L198 244 L160 264 L230 272 L316 254 Z"/>
+          <path d="M324 232 L472 212 L442 242 L478 260 L408 268 L324 252 Z"/>
+        </g>
+        <!-- Grappe de tomates saines -->
+        <circle cx="282" cy="295" r="22" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <circle cx="275" cy="288" r="5" fill="#fca5a5" opacity="0.7"/>
+        <circle cx="356" cy="298" r="20" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+        <circle cx="350" cy="291" r="4.5" fill="#bbf7d0" opacity="0.7"/>
+        <rect x="412" y="54" width="206" height="40" rx="8" fill="rgba(255,255,255,0.92)" stroke="#15803d" stroke-width="1.5"/>
+        <text x="422" y="73" font-family="system-ui" font-size="12" font-weight="800" fill="#14532d">Feuilles &amp; tige saines</text>
+        <text x="422" y="88" font-family="system-ui" font-size="11" fill="#334155">Collet ferme, fruits sans lésion</text>
+        
+  <g filter="url(#shadow)">
+    <rect x="18" y="16" width="163" height="32" rx="16" fill="#15803d"/>
+    <text x="32" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#ffffff">SAIN ✓ — TOMATE</text>
+  </g>
+  <rect x="0" y="376" width="640" height="44" fill="rgba(15,23,42,0.78)"/>
+  <text x="20" y="403" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f8fafc">Tomate saine : feuillage vert soutenu sans taches brunes ni flétrissement, arrosage au pied privilégié.</text>
+</svg>

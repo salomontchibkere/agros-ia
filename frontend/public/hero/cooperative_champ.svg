@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Coopérative agricole échangeant sur les parcelles, la pluie et les récoltes">
+  <defs>
+    <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="55%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+    <linearGradient id="fieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22864a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="640" fill="url(#skyDay)"/>
+  <circle cx="170" cy="110" r="44" fill="#fde047" opacity="0.85"/>
+
+  <!-- Parcelle cultivée en courbes douces -->
+  <path d="M0 370 Q280 325 560 365 T960 345 L960 640 L0 640 Z" fill="#166534" opacity="0.82"/>
+  <path d="M0 435 Q340 400 660 435 T960 415 L960 640 L0 640 Z" fill="url(#fieldGrad)"/>
+
+  <!-- Carte parcelle holographique sobre flottant au-dessus de l'échange -->
+  <g transform="translate(362, 68)">
+    <rect x="0" y="0" width="236" height="122" rx="18" fill="#ffffff" opacity="0.94" stroke="#166534" stroke-width="2"/>
+    <polygon points="40,86 72,30 166,36 192,82 114,98" fill="rgba(22,163,74,0.22)" stroke="#15803d" stroke-width="3"/>
+    <circle cx="40" cy="86" r="6" fill="#14532d"/>
+    <circle cx="72" cy="30" r="6" fill="#14532d"/>
+    <circle cx="166" cy="36" r="6" fill="#14532d"/>
+    <circle cx="192" cy="82" r="6" fill="#14532d"/>
+    <circle cx="114" cy="98" r="6" fill="#14532d"/>
+  </g>
+
+  <!-- 3 Membres de coopérative qui discutent ensemble au champ -->
+  <!-- Membre gauche -->
+  <g transform="translate(220, 225)">
+    <path d="M-24 146 C-24 110 10 98 46 98 C82 98 114 112 118 148 L128 330 L-36 330 Z" fill="#ffffff"/>
+    <rect x="30" y="68" width="28" height="34" rx="12" fill="#6b3e26"/>
+    <ellipse cx="46" cy="44" rx="34" ry="39" fill="#7c472b"/>
+    <path d="M12 34 C12 0 80 0 80 34 Z" fill="#15803d"/>
+    <path d="M52 56 Q62 63 70 55" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Membre centre -->
+  <g transform="translate(432, 210)">
+    <path d="M-26 154 C-26 114 12 100 50 100 C88 100 122 116 126 156 L138 340 L-38 340 Z" fill="#14532d"/>
+    <path d="M32 100 L50 158 L68 100 Z" fill="#bbf7d0"/>
+    <rect x="34" y="70" width="30" height="36" rx="12" fill="#5c331e"/>
+    <ellipse cx="50" cy="44" rx="36" ry="42" fill="#6b3e26"/>
+    <path d="M38 58 Q50 66 62 58" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Membre droite -->
+  <g transform="translate(650, 225)">
+    <path d="M-24 146 C-24 110 10 98 46 98 C82 98 114 112 118 148 L128 330 L-36 330 Z" fill="#dcfce7"/>
+    <rect x="30" y="68" width="28" height="34" rx="12" fill="#6b3e26"/>
+    <ellipse cx="46" cy="44" rx="34" ry="39" fill="#7c472b"/>
+    <ellipse cx="46" cy="14" rx="54" ry="11" fill="#d4a359"/>
+    <path d="M20 12 C24 -14 68 -14 72 12 Z" fill="#c28e42"/>
+    <path d="M26 56 Q36 63 44 55" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Feuillage frais en premier plan -->
+  <g fill="#4ade80" opacity="0.85">
+    <ellipse cx="95" cy="595" rx="68" ry="26" transform="rotate(-18 95 595)"/>
+    <ellipse cx="865" cy="595" rx="68" ry="26" transform="rotate(18 865 595)"/>
+  </g>
+</svg>
+

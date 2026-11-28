@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Producteur et agronome discutant au bord d'un champ verdoyant">
+  <defs>
+    <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2e9"/>
+      <stop offset="55%" stop-color="#fef9e7"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e7d4b"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e6b3a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ciel matinal lumineux -->
+  <rect width="960" height="640" fill="url(#skyWarm)"/>
+  <circle cx="775" cy="115" r="120" fill="url(#sunGlow)"/>
+  <circle cx="775" cy="115" r="46" fill="#fef08a" opacity="0.9"/>
+
+  <!-- Arbres sahéliens doux à l'horizon -->
+  <g fill="#2e6f46" opacity="0.55">
+    <ellipse cx="145" cy="332" rx="74" ry="26"/>
+    <rect x="140" y="345" width="10" height="45"/>
+    <ellipse cx="835" cy="322" rx="84" ry="28"/>
+    <rect x="830" y="338" width="12" height="52"/>
+  </g>
+
+  <!-- Champs verdoyants en perspective -->
+  <path d="M0 385 Q260 345 520 375 T960 365 L960 640 L0 640 Z" fill="url(#hillBack)"/>
+  <path d="M0 445 Q310 415 620 440 T960 420 L960 640 L0 640 Z" fill="url(#hillFront)"/>
+
+  <!-- Rangées de maïs stylisées en arrière-plan -->
+  <g stroke="#4ade80" stroke-width="5" stroke-linecap="round" opacity="0.4">
+    <path d="M85 455 Q65 400 95 365 M120 455 Q142 405 112 372"/>
+    <path d="M790 450 Q770 392 802 360 M835 455 Q858 400 825 368"/>
+    <path d="M890 458 Q872 405 900 374"/>
+  </g>
+
+  <!-- PERSONNE 1 (À gauche) : Producteur souriant tenant un plant de maïs -->
+  <g transform="translate(275, 190)">
+    <!-- Torse / Tunique claire naturelle -->
+    <path d="M-28 158 C-28 118 12 104 52 104 C92 104 128 122 132 162 L145 360 L-42 360 Z" fill="#f8fafc"/>
+    <path d="M35 104 L52 152 L69 104 Z" fill="#166534" opacity="0.22"/>
+    <!-- Bras droit tendu vers le smartphone en discussion -->
+    <path d="M108 154 C148 188 182 204 212 198" fill="none" stroke="#f8fafc" stroke-width="34" stroke-linecap="round"/>
+    <circle cx="216" cy="197" r="16" fill="#6b3e26"/>
+    <!-- Cou et tête -->
+    <rect x="34" y="72" width="34" height="40" rx="14" fill="#6b3e26"/>
+    <ellipse cx="54" cy="46" rx="40" ry="46" fill="#7c472b"/>
+    <!-- Sourire & regard chaleureux vers l'agronome -->
+    <circle cx="72" cy="42" r="4" fill="#1c1917"/>
+    <path d="M62 60 Q75 68 84 58" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Chapeau de paille / terrain élégant -->
+    <ellipse cx="50" cy="12" rx="68" ry="14" fill="#d4a359"/>
+    <path d="M14 10 C18 -24 82 -24 86 10 Z" fill="#c28e42"/>
+    <rect x="16" y="1" width="68" height="7" rx="3" fill="#14532d"/>
+  </g>
+
+  <!-- PERSONNE 2 (À droite) : Agronome souriante présentant le diagnostic sur smartphone/tablette -->
+  <g transform="translate(565, 185)">
+    <!-- Veste / chemise vert sauge chic -->
+    <path d="M-32 162 C-28 120 12 106 54 106 C96 106 132 122 136 164 L148 365 L-46 365 Z" fill="#15803d"/>
+    <path d="M32 106 L54 176 L76 106 Z" fill="#ffffff"/>
+    <!-- Bras gauche tenant le smartphone vers le producteur -->
+    <path d="M-14 160 C-48 194 -76 205 -102 200" fill="none" stroke="#15803d" stroke-width="32" stroke-linecap="round"/>
+    <circle cx="-106" cy="199" r="15" fill="#6b3e26"/>
+    <!-- Cou et tête -->
+    <rect x="38" y="74" width="32" height="38" rx="14" fill="#6b3e26"/>
+    <ellipse cx="52" cy="48" rx="38" ry="44" fill="#7c472b"/>
+    <!-- Foulard / coiffe élégante vert émeraude & blanc -->
+    <path d="M14 40 C12 -6 94 -6 94 42 C82 20 26 20 14 40 Z" fill="#14532d"/>
+    <path d="M22 14 Q54 2 86 16" fill="none" stroke="#bbf7d0" stroke-width="5" stroke-linecap="round"/>
+    <!-- Sourire & regard vers le producteur -->
+    <circle cx="34" cy="44" r="4" fill="#1c1917"/>
+    <path d="M24 62 Q34 70 46 60" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Smartphone partagé au centre de la discussion -->
+  <g transform="translate(454, 342) rotate(-8)">
+    <rect x="0" y="0" width="52" height="84" rx="10" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
+    <rect x="6" y="9" width="40" height="64" rx="4" fill="#dcfce7"/>
+    <path d="M26 56 C16 44 16 28 26 18 C36 28 36 44 26 56 Z" fill="#16a34a"/>
+  </g>
+
+  <!-- Bulles de dialogue douces et épurées -->
+  <g>
+    <rect x="360" y="98" width="112" height="44" rx="22" fill="#ffffff" opacity="0.96"/>
+    <polygon points="392,141 378,158 408,141" fill="#ffffff" opacity="0.96"/>
+    <circle cx="394" cy="120" r="5" fill="#166534"/>
+    <circle cx="416" cy="120" r="5" fill="#16a34a"/>
+    <circle cx="438" cy="120" r="5" fill="#4ade80"/>
+
+    <rect x="492" y="132" width="114" height="44" rx="22" fill="#14532d" opacity="0.95"/>
+    <polygon points="574,175 588,192 558,175" fill="#14532d" opacity="0.95"/>
+    <line x1="518" y1="149" x2="580" y2="149" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>
+    <line x1="518" y1="161" x2="562" y2="161" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
+

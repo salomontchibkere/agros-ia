@@ -1,0 +1,23 @@
+# Configuration Caddy Production — HTTPS / TLS automatique (Let's Encrypt) pour accès distant (Section 38)
+# Remplacer {$AGROSMART_DOMAIN} dans .env par votre nom de domaine (ex. agrosmart.exemple.td)
+
+{$AGROSMART_DOMAIN:localhost} {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    handle {
+        reverse_proxy frontend:80
+    }
+}
+

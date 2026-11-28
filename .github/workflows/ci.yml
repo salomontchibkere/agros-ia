@@ -1,0 +1,43 @@
+name: AGROSMART AI CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Pytest (Auth, RBAC, Offline Sync Annexe 6, EXIF, Weather)
+        working-directory: backend
+        run: pytest --cov=app --cov-report=term-missing
+      - name: Verify Alembic migration upgrade & downgrade
+        working-directory: backend
+        env:
+          DATABASE_URL: sqlite+pysqlite:///./ci_alembic_test.db
+        run: |
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm install --no-audit --no-fund
+      - name: Typecheck & Production PWA Build
+        working-directory: frontend
+        run: npm run build
+
