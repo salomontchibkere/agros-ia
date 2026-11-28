@@ -5,7 +5,15 @@
  * - Notification propre en cas de session révoquée sans perte de la file IndexedDB
  */
 
-const API_BASE = "/api/v1";
+export const API_BASE = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) || "/api/v1"
+).replace(/\/+$/, "");
+
+export function assetUrl(relativePath: string): string {
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base}${relativePath.replace(/^\/+/, "")}`;
+}
+
 const DEFAULT_TIMEOUT_MS = 15000;
 
 export interface AuthSession {
@@ -126,9 +134,14 @@ export async function apiRequest<T>(
 
   if (!res.ok) {
     const errObj = data as { error?: { message?: string }; detail?: string };
+    const isHtml = (res.headers.get("content-type") || "").includes("text/html");
     const msg =
       errObj?.error?.message ||
-      (typeof errObj?.detail === "string" ? errObj.detail : `Erreur HTTP ${res.status}`);
+      (typeof errObj?.detail === "string"
+        ? errObj.detail
+        : isHtml
+          ? "Serveur API backend non connecté sur cette version statique. Les modules hors-ligne (Accueil, Atlas Visuel, Carte Satellite) restent 100 % disponibles."
+          : `Erreur HTTP ${res.status}`);
     throw new Error(msg);
   }
   return data as T;

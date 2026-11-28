@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AppLang } from "../i18n/translations";
-import { apiRequest } from "../lib/api";
+import { apiRequest, assetUrl } from "../lib/api";
 import { GeoPoint, InteractiveFarmMap } from "./InteractiveFarmMap";
 
 interface PreventionGuide {
@@ -55,28 +55,28 @@ const HERO_GALLERY: Array<{
     key: "champ",
     name: "Maïs & Arachide",
     sub: "Cultures saines",
-    img: "/hero/champ_mais_arachide.jpg",
+    img: assetUrl("hero/champ_mais_arachide.jpg"),
     target: "atlas",
   },
   {
     key: "scan",
     name: "Scan Mobile",
     sub: "Feuille & santé",
-    img: "/hero/scan_feuille_mobile.jpg",
+    img: assetUrl("hero/scan_feuille_mobile.jpg"),
     target: "observations",
   },
   {
     key: "discussion",
     name: "Conseil Terrain",
     sub: "Échange agronome",
-    img: "/hero/discussion_terrain.svg",
+    img: assetUrl("hero/discussion_terrain.svg"),
     target: "observations",
   },
   {
     key: "coop",
     name: "Coopérative & Carte",
     sub: "Suivi collectif",
-    img: "/hero/cooperative_champ.svg",
+    img: assetUrl("hero/cooperative_champ.svg"),
     target: "map_visits",
   },
 ];
@@ -242,12 +242,17 @@ export const PublicPreventionGuidesView: React.FC<{
 }> = ({ isOnline, onOpenAuth }) => {
   const [crop, setCrop] = useState("mais");
   const [guides, setGuides] = useState<PreventionGuide[]>([]);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOnline) return;
+    setLoadErr(null);
     apiRequest<{ items: PreventionGuide[] }>(`/public/prevention/guides?crop=${encodeURIComponent(crop)}`)
       .then((r) => setGuides(r.items))
-      .catch(() => setGuides([]));
+      .catch((e) => {
+        setGuides([]);
+        setLoadErr(e instanceof Error ? e.message : "Guides en ligne indisponibles sans serveur API.");
+      });
   }, [crop, isOnline]);
 
   const active = guides[0];
@@ -288,6 +293,10 @@ export const PublicPreventionGuidesView: React.FC<{
               </ul>
             </div>
           ))}
+        </div>
+      ) : loadErr ? (
+        <div className="banner banner-warn">
+          <strong>Mode découverte statique :</strong> {loadErr} Consultez l'<strong>Atlas Visuel</strong> (100 % hors-ligne) pour les 12 fiches illustrées Maïs, Arachide, Tomate, Sorgho/Mil et Sols.
         </div>
       ) : (
         <p className="muted">Chargement du guide préventif...</p>

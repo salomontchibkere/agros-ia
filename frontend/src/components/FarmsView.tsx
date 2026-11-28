@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { apiRequest } from "../lib/api";
+import { API_BASE, apiRequest } from "../lib/api";
 import { enqueueOperation, generateUuid, readLocalCache, saveLocalCache } from "../lib/offlineDb";
 
 interface Farm {
@@ -356,7 +356,7 @@ export const FarmsView: React.FC<{
   const handleExportCsv = async () => {
     if (!selectedPlotId || !isOnline) return;
     try {
-      const res = await fetch(`/api/v1/plots/${selectedPlotId}/export?format=csv`, {
+      const res = await fetch(`${API_BASE}/plots/${selectedPlotId}/export?format=csv`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("Export refusé ou indisponible.");

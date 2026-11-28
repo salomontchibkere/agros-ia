@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { AppLang } from "../i18n/translations";
+import { assetUrl } from "../lib/api";
 import { canSpeak, speakText, stopSpeaking } from "../lib/voiceUtils";
 
 type CropCategory = "all" | "mais" | "arachide" | "tomate" | "sorgho_mil" | "sol";
@@ -337,7 +338,7 @@ export const VisualAtlasView: React.FC<{
             style={{ cursor: "zoom-in", borderRadius: 10, overflow: "hidden", border: "1px solid #cbd5e1", marginBottom: 10 }}
             title="Cliquer pour agrandir l'image"
           >
-            <img src={c.image} alt={c.title} style={{ width: "100%", display: "block" }} loading="lazy" />
+            <img src={assetUrl(c.image)} alt={c.title} style={{ width: "100%", display: "block" }} loading="lazy" />
           </div>
 
           <h4 style={{ margin: "0 0 8px", color: isHealthy ? "#14532d" : "#991b1b" }}>{c.title}</h4>
@@ -484,7 +485,7 @@ export const VisualAtlasView: React.FC<{
                 Fermer ✕
               </button>
             </div>
-            <img src={zoomCard.image} alt={zoomCard.title} style={{ width: "100%", borderRadius: 10, border: "1px solid #cbd5e1" }} />
+            <img src={assetUrl(zoomCard.image)} alt={zoomCard.title} style={{ width: "100%", borderRadius: 10, border: "1px solid #cbd5e1" }} />
             <p className="muted" style={{ marginTop: 8 }}>
               <strong>Signes :</strong> {zoomCard.visualSigns.join(" • ")}
             </p>
