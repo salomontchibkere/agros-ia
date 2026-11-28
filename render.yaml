@@ -31,3 +31,4 @@ databases:
     user: agrosmart
     region: frankfurt
     plan: free
+
