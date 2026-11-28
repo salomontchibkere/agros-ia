@@ -1,20 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { AppLang } from "../i18n/translations";
 import { apiRequest, assetUrl } from "../lib/api";
+import { OFFLINE_PREVENTION_GUIDES, PublicPreventionGuide } from "../lib/publicData";
 import { GeoPoint, InteractiveFarmMap } from "./InteractiveFarmMap";
-
-interface PreventionGuide {
-  crop_key: string;
-  crop_name: string;
-  zones_tchad: string;
-  disclaimer: string;
-  common_risks_to_watch: Array<{
-    title: string;
-    category: string;
-    visual_signs: string;
-    preventive_practices: string[];
-  }>;
-}
 
 function computePolygonAreaM2(pts: GeoPoint[]): number {
   if (pts.length < 3) return 0;
@@ -241,17 +229,20 @@ export const PublicPreventionGuidesView: React.FC<{
   onOpenAuth: (mode: "login" | "register") => void;
 }> = ({ isOnline, onOpenAuth }) => {
   const [crop, setCrop] = useState("mais");
-  const [guides, setGuides] = useState<PreventionGuide[]>([]);
-  const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [guides, setGuides] = useState<PublicPreventionGuide[]>(() =>
+    OFFLINE_PREVENTION_GUIDES.mais ? [OFFLINE_PREVENTION_GUIDES.mais] : []
+  );
 
   useEffect(() => {
+    const localFallback = OFFLINE_PREVENTION_GUIDES[crop] ? [OFFLINE_PREVENTION_GUIDES[crop]] : [];
+    setGuides(localFallback);
     if (!isOnline) return;
-    setLoadErr(null);
-    apiRequest<{ items: PreventionGuide[] }>(`/public/prevention/guides?crop=${encodeURIComponent(crop)}`)
-      .then((r) => setGuides(r.items))
-      .catch((e) => {
-        setGuides([]);
-        setLoadErr(e instanceof Error ? e.message : "Guides en ligne indisponibles sans serveur API.");
+    apiRequest<{ items: PublicPreventionGuide[] }>(`/public/prevention/guides?crop=${encodeURIComponent(crop)}`)
+      .then((r) => {
+        if (r.items && r.items.length > 0) setGuides(r.items);
+      })
+      .catch(() => {
+        // Conserve instantanément les fiches préventives embarquées (mode GitHub Pages / hors-ligne)
       });
   }, [crop, isOnline]);
 
@@ -294,12 +285,8 @@ export const PublicPreventionGuidesView: React.FC<{
             </div>
           ))}
         </div>
-      ) : loadErr ? (
-        <div className="banner banner-warn">
-          <strong>Mode découverte statique :</strong> {loadErr} Consultez l'<strong>Atlas Visuel</strong> (100 % hors-ligne) pour les 12 fiches illustrées Maïs, Arachide, Tomate, Sorgho/Mil et Sols.
-        </div>
       ) : (
-        <p className="muted">Chargement du guide préventif...</p>
+        <p className="muted">Aucun guide disponible pour cette culture.</p>
       )}
     </div>
   );

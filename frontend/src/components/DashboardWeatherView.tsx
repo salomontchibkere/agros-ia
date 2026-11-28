@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AppLang } from "../i18n/translations";
 import { apiRequest } from "../lib/api";
 import { enqueueOperation, generateUuid, readLocalCache, saveLocalCache } from "../lib/offlineDb";
+import { fetchDirectOpenMeteo } from "../lib/publicData";
 import { canSpeak, speakText, stopSpeaking } from "../lib/voiceUtils";
 
 interface DashboardData {
@@ -154,7 +155,17 @@ export const DashboardWeatherView: React.FC<{
       }
       if (isOnline) {
         const endpoint = token ? `/weather?locality_code=${encodeURIComponent(locCode)}` : `/public/weather?locality_code=${encodeURIComponent(locCode)}`;
-        const w = await apiRequest<WeatherData>(endpoint, {}, token || undefined);
+        let w: WeatherData;
+        try {
+          w = await apiRequest<WeatherData>(endpoint, {}, token || undefined);
+        } catch (apiErr) {
+          if (!token) {
+            // Repli direct vers Open-Meteo (mode GitHub Pages / statique sans serveur backend)
+            w = await fetchDirectOpenMeteo(locCode);
+          } else {
+            throw apiErr;
+          }
+        }
         setWeather(w);
         await saveLocalCache(`weather_${locCode}`, w);
       } else {
